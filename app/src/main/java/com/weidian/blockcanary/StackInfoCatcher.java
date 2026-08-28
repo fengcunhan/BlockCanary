@@ -65,8 +65,13 @@ public class StackInfoCatcher extends Thread {
     public void run() {
         super.run();
         while(!stop){
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                break;
+            }
             long currentTime=System.currentTimeMillis();
-            if((currentTime-mLastTime)>500){
+            if((currentTime-mLastTime)>100){
                 mLastTime=System.currentTimeMillis();
                 StackTraceInfo info=new StackTraceInfo();
                 info.mTime=mLastTime;
